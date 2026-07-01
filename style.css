@@ -1,0 +1,842 @@
+/* =========================================================
+   STYLE.CSS - PART 1
+   Premium Birthday Website
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(180deg,#061326,#0c2d62,#102f6d,#05101d);
+    color:#fff;
+    overflow-x:hidden;
+    min-height:100vh;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#071225;
+}
+
+::-webkit-scrollbar-thumb{
+    background:gold;
+    border-radius:30px;
+}
+
+/* ===============================
+   Background
+================================ */
+
+.stars{
+    position:fixed;
+    inset:0;
+    z-index:-3;
+    overflow:hidden;
+}
+
+.star{
+    position:absolute;
+    width:3px;
+    height:3px;
+    border-radius:50%;
+    background:#fff;
+    box-shadow:
+    0 0 8px #fff,
+    0 0 15px cyan;
+    animation:starMove linear infinite;
+}
+
+@keyframes starMove{
+
+    from{
+        transform:translateY(110vh);
+    }
+
+    to{
+        transform:translateY(-20vh);
+    }
+
+}
+
+/* Moon */
+
+.moon{
+
+position:absolute;
+
+top:60px;
+
+right:80px;
+
+width:120px;
+
+height:120px;
+
+background:white;
+
+border-radius:50%;
+
+box-shadow:
+0 0 30px white,
+0 0 60px white;
+
+animation:moonGlow 4s infinite alternate;
+
+}
+
+@keyframes moonGlow{
+
+from{
+
+transform:scale(1);
+
+}
+
+to{
+
+transform:scale(1.08);
+
+box-shadow:
+0 0 60px white,
+0 0 100px white;
+
+}
+
+}
+
+/* ==========================
+Hero
+========================== */
+
+.hero{
+
+height:100vh;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+padding:20px;
+
+text-align:center;
+
+}
+
+.hero h1{
+
+font-family:'Great Vibes',cursive;
+
+font-size:70px;
+
+color:white;
+
+text-shadow:
+
+0 0 10px cyan,
+
+0 0 30px cyan,
+
+0 0 60px gold;
+
+animation:titleGlow 2s infinite alternate;
+
+}
+
+@keyframes titleGlow{
+
+from{
+
+transform:scale(1);
+
+}
+
+to{
+
+transform:scale(1.03);
+
+}
+
+}
+
+.number{
+
+font-size:180px;
+
+font-weight:bold;
+
+color:gold;
+
+margin-top:20px;
+
+animation:bounce 2s infinite;
+
+text-shadow:
+
+0 0 20px gold,
+
+0 0 60px gold;
+
+}
+
+@keyframes bounce{
+
+50%{
+
+transform:translateY(-18px);
+
+}
+
+}
+
+.hero h2{
+
+font-size:42px;
+
+margin-top:10px;
+
+font-weight:600;
+
+}
+
+.subtitle{
+
+max-width:700px;
+
+font-size:22px;
+
+margin-top:25px;
+
+line-height:1.8;
+
+color:#ddd;
+
+}
+
+/* ===========================
+Buttons
+=========================== */
+
+button{
+
+padding:16px 42px;
+
+margin-top:40px;
+
+font-size:18px;
+
+border:none;
+
+outline:none;
+
+cursor:pointer;
+
+border-radius:50px;
+
+background:linear-gradient(45deg,gold,#ffdd55);
+
+font-weight:600;
+
+transition:.4s;
+
+box-shadow:
+
+0 0 20px gold;
+
+}
+
+button:hover{
+
+transform:translateY(-5px) scale(1.08);
+
+box-shadow:
+
+0 0 30px gold,
+
+0 0 50px orange;
+
+}
+
+/* ==========================
+Glass Card
+========================== */
+
+.glass{
+
+background:rgba(255,255,255,.12);
+
+backdrop-filter:blur(15px);
+
+border:1px solid rgba(255,255,255,.2);
+
+border-radius:25px;
+
+padding:30px;
+
+box-shadow:
+
+0 10px 40px rgba(0,0,0,.35);
+
+}
+
+/* ===========================
+Gallery
+=========================== */
+
+.gallery{
+
+display:none;
+
+padding:80px 30px;
+
+text-align:center;
+
+animation:fadeUp 1s;
+
+}
+
+.gallery h2{
+
+font-size:48px;
+
+margin-bottom:40px;
+
+}
+
+.gallery-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+
+gap:25px;
+
+max-width:1200px;
+
+margin:auto;
+
+}
+
+.gallery img{
+
+width:100%;
+
+height:280px;
+
+object-fit:cover;
+
+border-radius:20px;
+
+transition:.5s;
+
+cursor:pointer;
+
+box-shadow:
+
+0 10px 30px rgba(0,0,0,.4);
+
+}
+
+.gallery img:hover{
+
+transform:scale(1.08) rotate(2deg);
+
+box-shadow:
+
+0 0 30px cyan,
+
+0 0 60px gold;
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:translateY(60px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ===========================
+Floating Balloons
+=========================== */
+
+.balloon{
+
+position:fixed;
+
+bottom:-150px;
+
+font-size:55px;
+
+animation:balloonFly linear infinite;
+
+z-index:-1;
+
+}
+
+@keyframes balloonFly{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+100%{
+
+transform:translateY(-130vh);
+
+}
+
+}
+
+/* ===========================
+Footer
+=========================== */
+
+footer{
+
+padding:50px;
+
+text-align:center;
+
+font-size:18px;
+
+color:#ddd;
+
+}
+/* =========================================================
+   STYLE.CSS - PART 2
+   Premium Birthday Website
+   ========================================================= */
+
+/* ---------- Loader ---------- */
+
+.loader{
+    position:fixed;
+    inset:0;
+    background:#05101d;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:9999;
+    transition:1s;
+}
+
+.loader.hide{
+    opacity:0;
+    visibility:hidden;
+}
+
+.loader h2{
+    margin-top:20px;
+    color:#fff;
+    letter-spacing:3px;
+}
+
+.spinner{
+    width:80px;
+    height:80px;
+    border:8px solid rgba(255,255,255,.2);
+    border-top:8px solid gold;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+/* ---------- Gift Box ---------- */
+
+.gift-box{
+    width:120px;
+    margin:60px auto;
+    cursor:pointer;
+    transition:.4s;
+    animation:giftBounce 2s infinite;
+}
+
+.gift-box:hover{
+    transform:scale(1.1) rotate(-5deg);
+}
+
+@keyframes giftBounce{
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+/* ---------- Cake ---------- */
+
+.cake{
+    font-size:140px;
+    text-align:center;
+    margin:60px 0;
+    animation:cakeFloat 3s ease-in-out infinite;
+}
+
+@keyframes cakeFloat{
+    50%{
+        transform:translateY(-12px);
+    }
+}
+
+/* ---------- Memories Section ---------- */
+
+.memories{
+    padding:80px 20px;
+    text-align:center;
+}
+
+.memories h2{
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+.memories p{
+    max-width:800px;
+    margin:auto;
+    color:#ddd;
+    line-height:1.8;
+}
+
+/* ---------- Music Button ---------- */
+
+.music-btn{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    border:none;
+    background:gold;
+    color:#000;
+    font-size:22px;
+    cursor:pointer;
+    box-shadow:0 0 20px gold;
+    transition:.3s;
+}
+
+.music-btn:hover{
+    transform:scale(1.15);
+}
+
+/* ---------- Photo Lightbox ---------- */
+
+.lightbox{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.9);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.lightbox img{
+    max-width:90%;
+    max-height:85%;
+    border-radius:20px;
+    animation:zoomImage .4s;
+}
+
+@keyframes zoomImage{
+    from{
+        transform:scale(.7);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+/* ---------- Confetti ---------- */
+
+.confetti{
+    position:fixed;
+    width:10px;
+    height:10px;
+    top:-20px;
+    animation:confettiFall linear forwards;
+}
+
+@keyframes confettiFall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+/* ---------- Fireworks ---------- */
+
+.firework{
+    position:fixed;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:gold;
+    animation:explode 1.2s ease-out forwards;
+}
+
+@keyframes explode{
+    from{
+        opacity:1;
+        transform:scale(1);
+    }
+    to{
+        opacity:0;
+        transform:scale(18);
+    }
+}
+
+/* ---------- Hearts ---------- */
+
+.heart{
+    position:fixed;
+    color:#ff5ca8;
+    font-size:24px;
+    animation:heartFloat 6s linear infinite;
+}
+
+@keyframes heartFloat{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+/* ---------- Mouse Sparkle ---------- */
+
+.sparkle{
+    position:fixed;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#fff;
+    pointer-events:none;
+    animation:sparkle .8s linear forwards;
+}
+
+@keyframes sparkle{
+    from{
+        transform:scale(1);
+        opacity:1;
+    }
+    to{
+        transform:scale(0);
+        opacity:0;
+    }
+}
+
+/* ---------- Countdown ---------- */
+
+.countdown{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin:60px 0;
+    flex-wrap:wrap;
+}
+
+.time-box{
+    background:rgba(255,255,255,.1);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:20px;
+    min-width:120px;
+}
+
+.time-box h3{
+    font-size:40px;
+    color:gold;
+}
+
+.time-box span{
+    color:#ddd;
+}
+
+/* ---------- Wishes ---------- */
+
+.wish{
+    padding:80px 20px;
+    text-align:center;
+}
+
+.wish h2{
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+.wish p{
+    max-width:850px;
+    margin:auto;
+    line-height:1.8;
+    color:#ddd;
+}
+
+/* ---------- Floating Animation ---------- */
+
+.float{
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+/* ---------- Fade Animation ---------- */
+
+.fade{
+    animation:fade 1s;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+    }
+    to{
+        opacity:1;
+    }
+}
+
+/* ---------- Zoom Animation ---------- */
+
+.zoom{
+    animation:zoom .8s;
+}
+
+@keyframes zoom{
+    from{
+        transform:scale(.7);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+/* ---------- Responsive ---------- */
+
+@media(max-width:992px){
+
+.hero h1{
+    font-size:55px;
+}
+
+.number{
+    font-size:140px;
+}
+
+.hero h2{
+    font-size:34px;
+}
+
+.gallery h2{
+    font-size:36px;
+}
+
+}
+
+@media(max-width:768px){
+
+.hero{
+    padding:20px;
+}
+
+.hero h1{
+    font-size:42px;
+}
+
+.number{
+    font-size:110px;
+}
+
+.hero h2{
+    font-size:28px;
+}
+
+.subtitle{
+    font-size:18px;
+}
+
+.gallery-grid{
+    grid-template-columns:1fr;
+}
+
+button{
+    width:90%;
+}
+
+.music-btn{
+    width:55px;
+    height:55px;
+}
+
+}
+
+@media(max-width:480px){
+
+.hero h1{
+    font-size:34px;
+}
+
+.number{
+    font-size:90px;
+}
+
+.hero h2{
+    font-size:24px;
+}
+
+.subtitle{
+    font-size:16px;
+}
+
+footer{
+    font-size:15px;
+}
+
+}

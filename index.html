@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 1st Birthday Hasnain 🎂</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+overflow-x:hidden;
+background:linear-gradient(180deg,#08142b,#0f2d5d,#163d74);
+color:white;
+text-align:center;
+}
+
+/* Moving Stars */
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-2;
+}
+
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:moveStar linear infinite;
+}
+
+@keyframes moveStar{
+
+from{
+transform:translateY(100vh);
+}
+
+to{
+transform:translateY(-10vh);
+}
+
+}
+
+/* Hero */
+
+.hero{
+
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+}
+
+h1{
+
+font-size:60px;
+font-family:'Great Vibes',cursive;
+animation:glow 2s infinite alternate;
+
+}
+
+@keyframes glow{
+
+from{
+text-shadow:0 0 10px cyan;
+}
+
+to{
+text-shadow:0 0 30px gold;
+}
+
+}
+
+.number{
+
+font-size:150px;
+font-weight:bold;
+color:gold;
+animation:bounce 2s infinite;
+
+}
+
+@keyframes bounce{
+
+50%{
+transform:translateY(-20px);
+}
+
+}
+
+.subtitle{
+
+font-size:25px;
+margin:20px;
+
+}
+
+button{
+
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+background:gold;
+color:#000;
+transition:.4s;
+
+}
+
+button:hover{
+
+transform:scale(1.1);
+
+}
+
+/* Gallery */
+
+.gallery{
+
+display:none;
+padding:50px;
+animation:fade 1s;
+
+}
+
+.gallery img{
+
+width:250px;
+height:250px;
+object-fit:cover;
+border-radius:20px;
+margin:15px;
+box-shadow:0 0 20px cyan;
+transition:.5s;
+
+}
+
+.gallery img:hover{
+
+transform:scale(1.1);
+
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* Balloons */
+
+.balloon{
+
+position:fixed;
+bottom:-150px;
+font-size:50px;
+animation:fly 12s linear infinite;
+
+}
+
+@keyframes fly{
+
+from{
+transform:translateY(0);
+}
+
+to{
+transform:translateY(-120vh);
+}
+
+}
+
+/* Footer */
+
+footer{
+
+padding:40px;
+font-size:20px;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="balloon" style="left:10%;animation-delay:0s;">🎈</div>
+<div class="balloon" style="left:30%;animation-delay:2s;">🎈</div>
+<div class="balloon" style="left:50%;animation-delay:4s;">🎈</div>
+<div class="balloon" style="left:70%;animation-delay:6s;">🎈</div>
+<div class="balloon" style="left:90%;animation-delay:8s;">🎈</div>
+
+<section class="hero">
+
+<h1>Happy 1st Birthday</h1>
+
+<div class="number">1</div>
+
+<h2>Syed Hasnain Ahmed💙</h2>
+
+<p class="subtitle">
+May your first birthday be filled with love,
+joy, smiles and endless happiness. <br>
+ایک برس کی عمر مبارک ہو پیارے حسنین
+رب رکھے تجھے اپنی رحمت کے سہارے
+
+</p>
+
+<button onclick="showGallery()">
+📸 View Memories
+</button>
+
+</section>
+
+<section class="gallery" id="gallery">
+
+<h1>Beautiful Memories ❤️</h1>
+
+<img src="photo1.jpeg">
+<img src="photo2.jpeg">
+<img src="photo3.jpeg">
+<img src="photo4.jpeg">
+<img src="photo5.jpeg">
+<img src="photo6.jpeg">
+
+</section>
+
+<footer>
+
+Made with ❤️ for Hasnain First Birthday
+
+</footer>
+
+<script>
+
+// Create Moving Stars
+
+let stars=document.getElementById("stars");
+
+for(let i=0;i<250;i++){
+
+let star=document.createElement("div");
+
+star.className="star";
+
+star.style.left=Math.random()*100+"%";
+
+star.style.top=Math.random()*100+"%";
+
+star.style.opacity=Math.random();
+
+star.style.animationDuration=(5+Math.random()*10)+"s";
+
+stars.appendChild(star);
+
+}
+
+// Gallery Button
+
+function showGallery(){
+
+document.getElementById("gallery").style.display="block";
+
+window.scrollTo({
+
+top:document.getElementById("gallery").offsetTop,
+
+behavior:"smooth"
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
